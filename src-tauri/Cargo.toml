@@ -1,0 +1,28 @@
+[package]
+name = "project404"
+version = "0.1.0"
+description = "PROJECT 404 — The World of Builders"
+authors = ["PROJECT 404"]
+edition = "2021"
+rust-version = "1.94"
+
+[lib]
+name = "project404_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-deep-link = "2"
+
+[target."cfg(any(target_os = \"macos\", target_os = \"windows\", target_os = \"linux\"))".dependencies]
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
